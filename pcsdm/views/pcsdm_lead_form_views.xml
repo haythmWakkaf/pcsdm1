@@ -1,0 +1,134 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+  <record id="view_pcsdm_lead_form" model="ir.ui.view">
+      <field name="name">res.partner.form.lead</field>
+      <field name="model">res.partner</field>
+      <field name="priority" eval="1"/>
+      <field name="arch" type="xml">
+          <form string="Partners">
+            <div class="alert alert-warning oe_edit_only" role="alert" name="warning_tax" invisible="not same_vat_partner_id">
+              A partner with the same <span><field name="vat_label" /></span> already exists (<field name="same_vat_partner_id" context="{'show_address': False, 'show_vat': False}"/>), are you sure you want to create a new one?
+            </div>
+            <div class="alert alert-warning oe_edit_only" role="alert" name="warning_company" invisible="not same_company_registry_partner_id">
+              A partner with the same <span><field name="company_registry_label" /></span> already exists (<field name="same_company_registry_partner_id" context="{'show_address': False, 'show_vat': False}"/>), are you sure you want to create a new one?
+            </div>
+            <sheet>
+                <div class="oe_button_box" name="button_box"/>
+                <widget name="web_ribbon" title="Archived" bg_color="text-bg-danger" invisible="active"/>
+                <field name="image_1920" widget='image' class="oe_avatar" options='{"preview_image": "avatar_128"}'/>
+                <div class="oe_title mb24">
+                    <!-- <field name="company_type" widget="radio" options="{'horizontal': true}"/> -->
+                    <field name="lead_type" invisible="1"/>
+                    <h1>
+                        <field id="company" options="{'line_breaks': False}" widget="text" class="text-break" name="name" default_focus="1" placeholder="e.g. Alzohour Pharmacy" invisible="lead_type != 'pharmacy'" required="type == 'contact'"/>
+                        <field id="individual" options="{'line_breaks': False}" widget="text" class="text-break" name="name" default_focus="1" placeholder="e.g. Issa Kalbiyeh" invisible="lead_type != 'doctor_md'" required="type == 'contact'"/>
+                        <field id="individual" options="{'line_breaks': False}" widget="text" class="text-break" name="name" default_focus="1" placeholder="e.g. Treatment Hospitals" invisible="lead_type != 'hospital'" required="type == 'contact'"/>
+                    </h1>
+                </div>
+
+                <group>
+                    <group>
+                        <field name="user_id" string="Representative" widget="many2one_avatar_user" domain="[('share', '=', False)]"/>
+                        <span class="o_form_label o_td_label o_address_type" name="address_name">
+                            <span>Address</span>
+                        </span>
+                        <div class="o_address_format">
+                            <field name="region_id" class="o_address_state" placeholder="Region" options="{'no_open': True, 'no_quick_create': True}"
+                                context="{'country_id': country_id, 'default_country_id': country_id, 'zip': zip}"/>
+                            <field name="city_id" class="o_address_state" placeholder="City" options="{'no_open': True, 'no_quick_create': True}"
+                                context="{'country_id': country_id, 'default_country_id': country_id, 'zip': zip}"/>
+                            <field name="state_id" class="o_address_state" placeholder="State" options="{'no_open': True, 'no_quick_create': True}"
+                                readonly="type == 'contact' and parent_id" context="{'country_id': country_id, 'default_country_id': country_id, 'zip': zip}"/>
+                            <field name="country_id" placeholder="Country" class="o_address_state" options='{"no_open": True, "no_create": True}'
+                                readonly="type == 'contact' and parent_id"/>
+                            <field name="street" placeholder="Street..." class="o_address_street"
+                                readonly="type == 'contact' and parent_id"/>
+                        </div>
+                        <field name="mobile" widget="phone"/>
+                        <field name="speciality" invisible="lead_type != 'doctor_md'"/>
+                        <field name="nearby_pharmacies" widget="many2many_tags"  invisible="lead_type != 'doctor_md'" options="{'no_create': True}">
+                          <list>
+                              <field name="name"/>
+                          </list>
+                        </field>
+                        <field name="nearby_doctors" widget="many2many_tags"  invisible="lead_type != 'pharmacy'" options="{'no_create': True}">
+                          <list>
+                              <field name="name"/>
+                          </list>
+                        </field>
+                    </group>
+                    <group>
+                        <field name="classification"/>
+                        <field name="cosmetic_classification" invisible="lead_type != 'pharmacy'"/>
+                        <field name="personality_class" invisible="lead_type != 'doctor_md'"/>
+                        <field name="prescription_importance" invisible="lead_type != 'doctor_md'"/>
+
+                        <field name="contact_importance" string="Secretary Importance" invisible="lead_type != 'doctor_md'"/>
+                        <field name="contact_importance" string="Pharmacist Importance" invisible="lead_type != 'pharmacy'"/>
+                        <field name="contact_importance" invisible="lead_type != 'hospital'"/>
+
+                        <field name="social_media_activity"/>
+                        <field name="working_hours"/>
+                        <field name="category_id" widget="many2many_tags" options="{'color_field': 'color'}"
+                              placeholder='e.g. "B2B", "VIP", "Consulting", ...'/>
+                    </group>
+                </group>
+
+                <notebook colspan="5">
+                    <page name='other_info' string="Other Info" autofocus="autofocus">
+                      <group>
+                        <group>
+                          <field name="birth_date" invisible="lead_type != 'doctor_md'"/>
+                          <field name="contact_name" string="Secretary Name" invisible="lead_type != 'doctor_md'"/>
+                          <field name="contact_name" string="Pharmacist Name" invisible="lead_type != 'pharmacy'"/>
+                          <field name="contact_name" invisible="lead_type != 'hospital'"/>
+                          <field name="social_media_accounts"/>
+                        </group>
+                        <group>
+                          <field name="phone" widget="phone"/>
+                          <field name="mobile" widget="phone"/>
+                          <field name="email" widget="email" context="{'gravatar_image': True}" required="user_ids"/>
+                          <field name="website" string="Website" widget="url" placeholder="e.g. https://www.odoo.com"/>
+                          <field name="title" options='{"no_open": True}' placeholder="e.g. Mister"
+                              invisible="is_company"/>
+                          <field name="lang" invisible="active_lang_count &lt;= 1"/>
+                        </group>
+                      </group>
+                    </page>
+
+                    <page name='personal_usage' string="Personal Usage">
+                        <group>
+                          <field name="personally_used_product_ids" widget="many2many_tags" options="{'no_create': True}">
+                            <list>
+                                <field name="name"/>
+                            </list>
+                          </field>
+                          <field name="consuming_period"/>
+                          <field name="last_delivery_date"/>
+                          <field name="next_delivery_date"/>
+                        </group>
+
+                    </page>
+
+                    <!-- <page name='pharmacies' string="Nearby Phrmacies" invisible="lead_type !='doctor_md'">
+                         <field name="nearby_pharmacies" modifiers='{"invisible": [["lead_type", "!=", "doctor_md"]]}'/>
+                         <field name="nearby_pharmacies" widget="many2many_tags" options="{'no_create': True}">
+                            <list>
+                                <field name="name"/>
+                            </list>
+                          </field>
+                    </page> -->
+
+                    <page name='working_at' string="Woking At" invisible="lead_type !='doctor_md'">
+                        <field name="work_positions" placeholder="Working positions and places..."/>
+                    </page>
+
+                    <page name='internal_notes' string="Internal Notes">
+                        <field name="comment" placeholder="Internal notes..."/>
+                    </page>
+                </notebook>
+            </sheet>
+          </form>
+      </field>
+  </record>
+</odoo>

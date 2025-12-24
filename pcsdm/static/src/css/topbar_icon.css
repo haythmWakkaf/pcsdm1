@@ -1,0 +1,11 @@
+/* Add icon to topbar */
+.o_main_navbar .o_menu_brand[data-menu-xmlid="sample_distribution_management.x_menu_sample_distribution_root"]::before {
+    content: "";
+    background: url(/pcsdm/static/description/icon.png) no-repeat center;
+    background-size: contain;
+    width: 24px;
+    height: 24px;
+    margin-right: 8px;
+    display: inline-block;
+    vertical-align: middle;
+}

@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Custom list views for each lead type -->
+     <record id="view_medical_doctors_list" model="ir.ui.view">
+        <field name="name">medical.doctors.list</field>
+        <field name="model">res.partner</field>
+        <field name="arch" type="xml">
+            <list string="Medical Doctors">
+                <field name="name"/>
+                <field name="speciality"/>
+                <field name="classification"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_pharmacies_list" model="ir.ui.view">
+        <field name="name">pharmacies.list</field>
+        <field name="model">res.partner</field>
+        <field name="arch" type="xml">
+            <list string="Pharmacies">
+                <field name="name"/>
+                <field name="classification"/>
+                <field name="cosmetic_classification"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_hospitals_list" model="ir.ui.view">
+        <field name="name">hospitals.list</field>
+        <field name="model">res.partner</field>
+        <field name="arch" type="xml">
+            <list string="Hospitals">
+                <field name="name"/>
+                <field name="classification"/>
+            </list>
+        </field>
+    </record>
+</odoo>

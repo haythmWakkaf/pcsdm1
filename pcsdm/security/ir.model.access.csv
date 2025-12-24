@@ -1,0 +1,9 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+"access_res_country_state_city_user","Country State City: User","model_res_country_state_city","base.group_user","1","0","0","0"
+"access_res_country_state_city_manager","Country State City: Manager","model_res_country_state_city","base.group_system","1","1","1","1"
+"access_res_country_state_city_region_user","Country State City Region: User","model_res_country_state_city_region","base.group_user","1","0","0","0"
+"access_res_country_state_city_region_manager","Country State City Region: Manager","model_res_country_state_city_region","base.group_system","1","1","1","1"
+"access_visit_user","Visit: User","model_pcsdm_visit","base.group_user","1","0","0","0"
+"access_visit_manager","Visit: Manager","model_pcsdm_visit","base.group_system","1","1","1","1"
+"access_delivery_user","Visit: User","model_pcsdm_delivery","base.group_user","1","0","0","0"
+"access_delivery_manager","Visit: Manager","model_pcsdm_delivery","base.group_system","1","1","1","1"

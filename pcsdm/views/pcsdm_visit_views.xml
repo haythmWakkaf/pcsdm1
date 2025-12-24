@@ -1,0 +1,139 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- list View -->
+    <record id="view_visit_list" model="ir.ui.view">
+        <field name="name">visit.list</field>
+        <field name="model">pcsdm.visit</field>
+        <field name="arch" type="xml">
+            <list string="Visits">
+                <field name="representative_id" readonly="1" />
+                <field name="lead_id" />
+                <field name="visit_date" options="{'no_create': True, 'no_open': True}" />
+                <field name="region_id" options="{'no_create': True, 'no_open': True}" readonly="1" />
+                <field name="internal_notes" string="Notes"
+                    options="{'no_create': True, 'no_open': True}" readonly="1" />
+                <field name="delivered_samples_ids" string="Delivered Samples"
+                    options="{'no_create': True, 'no_open': True}" readonly="1" />
+            </list>
+        </field>
+    </record>
+
+    <!-- Form View -->
+    <record id="view_visit_form" model="ir.ui.view">
+        <field name="name">visit.form</field>
+        <field name="model">pcsdm.visit</field>
+        <field name="arch" type="xml">
+            <form string="Lead Visit">
+                <header>
+                    <!-- <button name="action_save_and_new_similar"
+                        string="Save &amp; New Similar"
+                        type="object"
+                        class="btn-primary" /> -->
+                    <button name="action_save_and_new"
+                        string="Save &amp; New"
+                        type="object"
+                        class="btn-primary" />
+                </header>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="lead_id" string="Doctor Name"
+                                domain="[('lead_type', '=', 'doctor_md')]"
+                                invisible="lead_type != 'doctor_md'" />
+                            <field name="lead_id" string="Pharmacy Name"
+                                domain="[('lead_type', '=', 'pharmacy')]"
+                                invisible="lead_type != 'pharmacy'" />
+                            <field name="lead_type" invisible="1" />
+                            <field name="visit_date" options="{'no_create': True, 'no_open': True}" />
+                            <field name="representative_id" readonly="1" />
+                            <field name="region_id" options="{'no_create': True, 'no_open': True}"
+                                readonly="1" />
+                            <notebook>
+                                <page string="Delivered Samples">
+                                    <field name="delivered_samples_ids">
+                                        <list create="1" delete="1" editable="bottom">
+                                            <field name="product_id" />
+                                            <field name="product_category" />
+                                            <field name="quantity" />
+                                        </list>
+                                    </field>
+                                </page>
+                            </notebook>
+
+                        </group>
+                        <group>
+                            <h2>Representative Visit Notes</h2>
+                            <field name="internal_notes" string=""
+                                placeholder="Enter your visit notes here..."></field>
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- Search View -->
+    <!-- <record id="view_visit_search" model="ir.ui.view">
+      <field name="name">visit.search</field>
+      <field name="model">pcsdm.visit</field>
+      <field name="arch" type="xml">
+          <search string="Visit">
+              <field name="name"/>
+              <field name="code"/>
+              <field name="state_id"/>
+              <field name="country_id"/>
+              <group string="Group By">
+                  <filter name="groupby_country" string="Country" context="{'group_by': 'country_id'}"/>
+                  <filter name="groupby_state" string="State" context="{'group_by': 'state_id'}"/>
+              </group>
+          </search>
+      </field>
+  </record> -->
+
+    <!-- Action -->
+    <record id="action_visit" model="ir.actions.act_window">
+        <field name="name">Visits</field>
+        <field name="res_model">pcsdm.visit</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Create a Visit
+            </p>
+            <p>
+                Visits payed by representatives to leads.
+            </p>
+        </field>
+    </record>
+    <record id="action_visit_doctors" model="ir.actions.act_window">
+        <field name="name">Doctors MD</field>
+        <field name="res_model">pcsdm.visit</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Create a Doctor Visit
+            </p>
+            <p>
+                Visits payed by representatives to Doctors MD.
+            </p>
+        </field>
+        <field name="domain">[('lead_type','=','doctor_md')]</field>
+        <field name="context">{'default_lead_type': 'doctor_md'}</field>
+
+    </record>
+    <record id="action_visit_pharmacies" model="ir.actions.act_window">
+        <field name="name">Pharmacies</field>
+        <field name="res_model">pcsdm.visit</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Create a Pharmacy Visit
+            </p>
+            <p>
+                Visits payed by representatives to Pharmacies.
+            </p>
+        </field>
+        <field name="domain">[('lead_type','=','pharmacy')]</field>
+        <field name="context">{'default_lead_type': 'pharmacy'}</field>
+
+    </record>
+</odoo>

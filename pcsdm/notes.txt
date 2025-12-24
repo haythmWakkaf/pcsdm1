@@ -1,0 +1,18 @@
+- Model:
+  - Model inheritance is odoo ORM based, Model class name has no effects on how odoo treats inheritance
+  - _inherit prop defines inheritance
+  - _name defines model name used to access class metadata
+  - to use inherited model resources (e.g. views) do not rename model
+- we always need:
+  - Model: Props + Logic
+  - views
+  - Actions
+  - Menus and menus connections to Actions
+  - Security
+
+- Menu item does not appear unless it is connected toaction or it has children
+- tree view is obsolete in odoo 18 it is now called list
+
+
+python "C:\Program Files\Odoo 18.0.20250406\server\odoo-bin" -u pcsdm -d mdsERP --dev=all
+python "C:\Program Files\Odoo 18.0.20250406\server\odoo-bin" -u pcsdm -d mdsERP --dev=all

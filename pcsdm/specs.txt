@@ -1,0 +1,6 @@
+- Security:
+  - Groups:
+    - Administrators
+    - Managers
+    - SuperVisors
+    - Representatives
